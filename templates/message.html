@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Status</title>
+<style>
+body { font-family: Arial; background:#be9797; text-align:center; padding-top:100px; }
+.message-box { display:inline-block; background:white; padding:30px; border-radius:10px; box-shadow:0 3px 10px rgba(0,0,0,0.2); }
+.success { color: green; }
+.error { color: red; }
+a { display:inline-block; margin-top:15px; padding:8px 15px; background:#8f3cc6; color:white; text-decoration:none; border-radius:5px; }
+a:hover { background:#6a2fa1; }
+</style>
+</head>
+<body>
+<div class="message-box">
+<h2 class="{{ color }}">{{ message }}</h2>
+<a href="{{ url_for('home') }}">Back to Home</a>
+</div>
+</body>
+</html>

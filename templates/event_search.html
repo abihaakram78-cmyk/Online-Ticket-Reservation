@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Events</title>
+
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #d4cccc; 
+            padding: 40px; 
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #ab75a5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .event-box {
+            background: #eee;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .no-result {
+            color: red;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+    <form action="{{ url_for('search_events') }}" method="get">
+        <input type="text" name="q" placeholder="Search any event..." value="{{ query }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <h2>Search Results for: "{{ query }}"</h2>
+
+    {% if results %}
+        {% for event in results %}
+            <div class="event-box">
+                <h3>{{ event.title }}</h3>
+                <p><strong>Date:</strong> {{ event.formatted_date }}</p>
+                <p><strong>Venue:</strong> {{ event.venue }}</p>
+                <img src="{{ url_for('static', filename='images/' + event.image) }}" alt="{{ event.title }}" style="width:100%; max-height:200px; object-fit:cover; margin-top:5px; border-radius:10px;">
+                <a href="{{ url_for('book_ticket', event_id=event.id) }}" 
+                   style="color: blue; text-decoration: underline; display:block; margin-top:5px;">
+                   Book Now
+                </a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="no-result">No events found!</p>
+    {% endif %}
+
+</div>

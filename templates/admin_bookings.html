@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin - Booked Details</title>
+<style>
+body { font-family: Arial, sans-serif; background-color: #b5abab; margin:20px; }
+h1 { color:#333; }
+table { width:100%; border-collapse:collapse; margin-top:20px; background:white; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+th, td { padding:10px; border:1px solid #ccc; text-align:left; }
+th { background:#020102; color:white; }
+tr:nth-child(even) { background-color:#f9f9f9; }
+a.back-btn { display:inline-block; margin-top:15px; padding:8px 15px; background:#131214; color:white; text-decoration:none; border-radius:5px; }
+a.back-btn:hover { background:#7a589c; }
+</style>
+</head>
+<body>
+<h1>All Booked Details</h1>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Event Title</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Tickets</th>
+            <th>Seats</th>
+            <th>Payment</th>
+            <th>Booked On</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for b in bookings %}
+        <tr>
+            <td>{{ b.id }}</td>
+            <td>{{ b.event.title }}</td>
+            <td>{{ b.name }}</td>
+            <td>{{ b.email }}</td>
+            <td>{{ b.tickets }}</td>
+            <td>{{ b.seat_numbers }}</td>
+            <td>{{ b.payment_method }}</td>
+            <td>{{ b.booked_on.strftime("%d %b %Y, %I:%M %p") }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{{ url_for('admin_dashboard') }}" class="back-btn">← Back to Dashboard</a>
+</body>
+</html>

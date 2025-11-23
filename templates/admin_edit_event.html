@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Event</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin:20px; background-color:#f4f4f4; }
+        .form-container { background:white; padding:20px; border-radius:8px; width:50%; box-shadow:0 0 10px rgba(0,0,0,0.1);}
+        input, textarea { width:100%; padding:8px; margin-bottom:10px; border:1px solid #ccc; border-radius:4px; }
+        button { padding:10px 20px; background-color:#28a745; color:white; border:none; border-radius:4px; cursor:pointer; }
+        button:hover { background-color:#218838; }
+    </style>
+</head>
+<body>
+    <h1>Edit Event - {{ event.title }}</h1>
+    <form method="POST">
+        <input type="text" name="title" value="{{ event.title }}" required>
+        <textarea name="description" required>{{ event.description }}</textarea>
+        <input type="text" name="date" value="{{ event.date }}" required>
+        <input type="text" name="venue" value="{{ event.venue }}" required>
+        <input type="number" step="0.01" name="price" value="{{ event.price }}" required>
+        <input type="number" name="capacity" value="{{ event.capacity }}" required>
+        <input type="text" name="image" value="{{ event.image }}">
+        <input type="text" name="tags" value="{{ event.tags }}">
+        <label><input type="checkbox" name="featured" {% if event.featured %}checked{% endif %}> Featured</label>
+        <br><br>
+        <button type="submit">Update Event</button>
+    </form>
+</body>
+</html>

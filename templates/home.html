@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Booking</title>
+
+<style>
+    body { font-family: Arial; background: #928888; margin:0; padding:0; }
+
+    header {
+        background: #161515;
+        color:white;
+        padding:10px 20px;
+        text-align:center;
+        position:relative;
+    }
+
+    header .info {
+        margin-top:5px;
+        font-size:14px;
+    }
+
+    header button {
+        position:absolute;
+        top:10px;
+        right:20px;
+        padding:8px 12px;
+        background:#7a507a;
+        color:white;
+        border:none;
+        border-radius:5px;
+        cursor:pointer;
+    }
+
+    /* SEARCH BAR */
+    .search-box {
+        margin-top: 15px;
+    }
+
+    .search-box input {
+        padding:10px;
+        width:250px;
+        border-radius:5px;
+        border:none;
+    }
+
+    .search-box button {
+        padding:10px 15px;
+        border:none;
+        border-radius:5px;
+        background:#7a507a;
+        color:white;
+        cursor:pointer;
+    }
+
+    .container { width:90%; margin:20px auto; }
+
+    .event {
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        background:white;
+        padding:15px;
+        margin-bottom:20px;
+        border-radius:10px;
+        box-shadow:0px 3px 8px rgba(0,0,0,0.2);
+        transition:transform 0.2s;
+        position:relative;
+        overflow:visible;
+    }
+    .event:hover { transform: translateY(-5px); }
+
+    .event-info { width:55%; }
+
+    .event img {
+        width:40%;
+        max-height:300px;
+        object-fit:cover;
+        border-radius:20px;
+        margin-left:20px;
+    }
+
+    .ribbon {
+        width:120px;
+        height:25px;
+        background:#8f3cc6;
+        color:white;
+        text-align:center;
+        font-weight:bold;
+        position:absolute;
+        top:10px;
+        right:-10px;
+        transform:rotate(20deg);
+        border-radius:5px;
+        font-size:0.8em;
+        box-shadow:0px 2px 5px rgba(0,0,0,0.3);
+        z-index:10;
+    }
+
+    .ribbon.sold-out { background: rgb(56, 20, 20); }
+
+    .tags { margin-top:10px; }
+    .tag {
+        display:inline-block;
+        background:#234561;
+        color:white;
+        padding:5px 10px;
+        border-radius:5px;
+        margin-right:5px;
+        font-size:0.8em;
+    }
+
+    .book-btn {
+        display:inline-block;
+        margin-top:10px;
+        padding:8px 15px;
+        background:#6e3b65;
+        color:white;
+        border-radius:5px;
+        text-decoration:none;
+    }
+
+    .book-btn:hover { background:#a12f6e; }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Online Ticket Reservation For Events</h1>
+
+    <div class="info">
+        Total Events: {{ total_events }} | Total Seats Booked: {{ total_booked }}
+    </div>
+
+    <a href="{{ url_for('admin_login') }}">
+        <button>Admin</button>
+    </a>
+<form action="{{ url_for('search_events') }}" method="get" class="search-box">
+    <input type="text" name="q" placeholder="Search events..." value="{{ request.args.get('q','') }}">
+    <button type="submit">Search</button>
+</form>
+
+</header>
+
+
+<!-- ⭐ EVENTS LIST -->
+<div class="container">
+{% for event in events %}
+<div class="event">
+
+    {% if event.sold_out %}
+        <div class="ribbon sold-out">SOLD OUT</div>
+    {% elif event.featured %}
+        <div class="ribbon">FEATURED</div>
+    {% endif %}
+
+    <div class="event-info">
+        <h2>{{ event.title }}</h2>
+        <p>{{ event.description }}</p>
+        <p><strong>Date:</strong> {{ event.formatted_date }}</p>
+        <p><strong>Venue:</strong> {{ event.venue }}</p>
+        <p><strong>Price:</strong> ${{ event.price }}</p>
+        <p><strong>Capacity:</strong> {{ event.capacity }}</p>
+
+        <div class="tags">
+            {% for tag in event.tags.split(',') %}
+                <span class="tag">{{ tag }}</span>
+            {% endfor %}
+        </div>
+
+        <a href="{{ url_for('book_ticket', event_id=event.id) }}" class="book-btn">Book Now</a>
+    </div>
+
+    <img src="{{ url_for('static', filename='images/' + event.image) }}" alt="{{ event.title }}">
+
+</div>
+{% endfor %}
+</div>
+
+</body>
+</html>

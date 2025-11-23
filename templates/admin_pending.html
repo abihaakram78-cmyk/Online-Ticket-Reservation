@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pending Bookings</title>
+<style>
+body { font-family: Arial; background-color:#927f7f; margin:20px; }
+h1 { color:#000000; }
+table { width:100%; border-collapse:collapse; background:rgb(255, 255, 255); box-shadow:0 0 10px rgba(0,0,0,0.1); }
+th, td { border:1px solid #0a0909; padding:10px; text-align:left; }
+th { background:#151416; color:white; }
+.action-btn { padding:5px 10px; border:none; border-radius:5px; cursor:pointer; color:white; }
+.approve { background:green; }
+.reject { background:red; }
+a.back-btn { display:inline-block; margin-top:15px; padding:8px 15px; background:#1f1d21; color:white; text-decoration:none; border-radius:5px; }
+a.back-btn:hover { background:#342f3a; }
+</style>
+</head>
+<body>
+<h1>Pending Bookings</h1>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Event</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Tickets</th>
+            <th>Payment</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for b in bookings %}
+        <tr>
+            <td>{{ b.id }}</td>
+            <td>{{ b.event.title }}</td>
+            <td>{{ b.name }}</td>
+            <td>{{ b.email }}</td>
+            <td>{{ b.tickets }}</td>
+            <td>{{ b.payment_method }}</td>
+            <td>{{ b.status }}</td>
+            <td>
+                <a href="{{ url_for('update_booking', booking_id=b.id, action='approve') }}"><button class="action-btn approve">Approve</button></a>
+                <a href="{{ url_for('update_booking', booking_id=b.id, action='reject') }}"><button class="action-btn reject">Reject</button></a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{{ url_for('admin_dashboard') }}" class="back-btn">← Back to Dashboard</a>
+</body>
+</html>
